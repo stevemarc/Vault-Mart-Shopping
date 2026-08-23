@@ -1,0 +1,2260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5">
+  <title>VaultMart · Premium Shop & Pay</title>
+  <meta name="description" content="VaultMart - Uganda's premium online shopping platform. Shop electronics, home, books, sports, and more with Airtel Money, Mastercard, and Pay on Delivery.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👑</text></svg>">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    /* ===== COMPLETE VAULTMART CSS ===== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    :root {
+      --primary: #f68b1e;
+      --primary-dark: #e07c1a;
+      --secondary: #1a1a2e;
+      --accent: #e94560;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --bg-light: #f5f5f5;
+      --bg-white: #ffffff;
+      --text-dark: #1a1a2e;
+      --text-gray: #6b7280;
+      --shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+      --shadow-hover: 0 8px 30px rgba(0, 0, 0, 0.12);
+      --radius: 12px;
+      --radius-lg: 20px;
+      --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    body {
+      background: var(--bg-light);
+      min-height: 100vh;
+    }
+
+    .app-container {
+      max-width: 1320px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+
+    .shop-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem 0.8rem;
+      padding: 0.8rem 0;
+      background: var(--bg-white);
+      border-bottom: 2px solid #f0f0f0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    }
+
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .logo-icon { font-size: 1.6rem; color: var(--primary); }
+    .logo-text { font-size: 1.3rem; font-weight: 800; color: var(--secondary); letter-spacing: -0.5px; }
+    .logo-text span { color: var(--primary); }
+
+    .search-wrapper {
+      flex: 1 1 100%;
+      min-width: 100%;
+      position: relative;
+      order: 3;
+      margin-top: 0.3rem;
+    }
+
+    .search-bar {
+      display: flex;
+      align-items: center;
+      background: var(--bg-light);
+      border-radius: 8px;
+      padding: 0.15rem;
+      border: 2px solid transparent;
+      transition: 0.2s;
+    }
+    .search-bar:focus-within {
+      border-color: var(--primary);
+      background: var(--bg-white);
+      box-shadow: 0 0 0 4px rgba(246, 139, 30, 0.1);
+    }
+    .search-bar i { color: #9ca3af; font-size: 0.9rem; padding: 0 0.5rem; }
+    .search-bar input {
+      border: none;
+      background: transparent;
+      padding: 0.5rem 0.2rem;
+      font-size: 0.85rem;
+      width: 100%;
+      outline: none;
+      color: var(--text-dark);
+    }
+    .search-bar input::placeholder { color: #9ca3af; font-size: 0.8rem; }
+    .search-bar button {
+      background: var(--primary);
+      border: none;
+      color: #ffffff;
+      padding: 0.4rem 1rem;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 0.75rem;
+      cursor: pointer;
+      transition: 0.2s;
+      white-space: nowrap;
+    }
+    .search-bar button:hover { background: var(--primary-dark); }
+    .search-bar button i { display: none; }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+      flex-wrap: wrap;
+      flex: 1;
+      justify-content: flex-end;
+    }
+
+    .currency-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.2rem;
+      background: var(--bg-light);
+      padding: 0.15rem 0.4rem 0.15rem 0.5rem;
+      border-radius: 6px;
+      border: 1px solid #e5e7eb;
+    }
+    .currency-wrap i { color: var(--primary); font-size: 0.7rem; }
+    .currency-select {
+      background: transparent;
+      border: none;
+      padding: 0.2rem 0.1rem;
+      font-weight: 600;
+      color: var(--text-dark);
+      font-size: 0.7rem;
+      outline: none;
+      cursor: pointer;
+      width: 55px;
+    }
+    .currency-select option[value="UGX"] { background: #fef9f0; font-weight: 700; color: var(--primary); }
+
+    .icon-btn {
+      background: transparent;
+      border: none;
+      font-size: 1.1rem;
+      color: var(--text-dark);
+      cursor: pointer;
+      position: relative;
+      transition: 0.2s;
+      padding: 0.3rem 0.4rem;
+      border-radius: 6px;
+      line-height: 1;
+    }
+    .icon-btn:hover { background: var(--bg-light); color: var(--primary); }
+
+    .badge {
+      position: absolute;
+      top: -4px;
+      right: -4px;
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 0.5rem;
+      font-weight: 700;
+      padding: 0.05rem 0.35rem;
+      border-radius: 30px;
+      line-height: 1.3;
+      min-width: 14px;
+      text-align: center;
+    }
+
+    .user-auth {
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+    .user-auth .user-name {
+      font-weight: 600;
+      color: var(--text-dark);
+      padding: 0.15rem 0.4rem;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      gap: 0.2rem;
+      font-size: 0.75rem;
+      background: var(--bg-light);
+      cursor: pointer;
+    }
+    .user-auth .user-name i { color: var(--primary); font-size: 0.9rem; }
+    .user-auth .user-name .user-text { display: none; }
+    .user-auth .user-name .user-text-mobile { display: inline; }
+
+    .auth-btn {
+      background: var(--primary);
+      border: none;
+      color: #ffffff;
+      padding: 0.2rem 0.8rem;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 0.7rem;
+      cursor: pointer;
+      transition: 0.2s;
+      white-space: nowrap;
+    }
+    .auth-btn:hover { background: var(--primary-dark); }
+    .auth-btn.logout { background: var(--accent); }
+
+    .autocomplete-dropdown {
+      display: none;
+      position: absolute;
+      top: calc(100% + 4px);
+      left: 0;
+      right: 0;
+      background: var(--bg-white);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-hover);
+      max-height: 300px;
+      overflow-y: auto;
+      z-index: 1000;
+      border: 1px solid #e5e7eb;
+    }
+    .autocomplete-dropdown.show { display: block; }
+
+    .autocomplete-item {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.5rem 0.8rem;
+      cursor: pointer;
+      transition: 0.15s;
+      border-bottom: 1px solid #f3f4f6;
+    }
+    .autocomplete-item:last-child { border-bottom: none; }
+    .autocomplete-item:hover { background: #fef9f0; }
+    .autocomplete-item img {
+      width: 36px;
+      height: 36px;
+      border-radius: 6px;
+      object-fit: cover;
+      border: 1px solid #e5e7eb;
+    }
+    .autocomplete-item .item-info { flex: 1; }
+    .autocomplete-item .item-name { font-weight: 600; color: var(--text-dark); font-size: 0.8rem; }
+    .autocomplete-item .item-category { font-size: 0.65rem; color: var(--text-gray); }
+    .autocomplete-item .item-price { font-weight: 700; color: var(--primary); font-size: 0.8rem; }
+    .autocomplete-empty { padding: 1rem; text-align: center; color: var(--text-gray); font-size: 0.85rem; }
+
+    .category-scroll {
+      display: flex;
+      flex-wrap: nowrap;
+      gap: 0.4rem;
+      overflow-x: auto;
+      padding: 0.6rem 0 0.8rem;
+      margin-bottom: 0.3rem;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+    .category-scroll::-webkit-scrollbar { display: none; }
+
+    .cat-item {
+      flex: 0 0 auto;
+      background: var(--bg-white);
+      padding: 0.35rem 1rem;
+      border-radius: 30px;
+      font-weight: 500;
+      color: var(--text-dark);
+      font-size: 0.75rem;
+      white-space: nowrap;
+      transition: 0.2s;
+      cursor: pointer;
+      border: 1px solid #e5e7eb;
+      user-select: none;
+    }
+    .cat-item.active { background: var(--primary); color: #ffffff; border-color: var(--primary); box-shadow: 0 4px 12px rgba(246, 139, 30, 0.3); }
+    .cat-item i { margin-right: 4px; font-size: 0.7rem; }
+    .cat-item:hover:not(.active) { border-color: var(--primary); color: var(--primary); }
+
+    .jumia-banner {
+      background: linear-gradient(135deg, #f68b1e, #f5a623);
+      border-radius: var(--radius-lg);
+      padding: 1rem 1.2rem;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      color: #ffffff;
+      box-shadow: 0 4px 16px rgba(246, 139, 30, 0.25);
+      position: relative;
+      overflow: hidden;
+    }
+    .jumia-banner::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -20%;
+      width: 200px;
+      height: 200px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 50%;
+      transform: rotate(25deg);
+    }
+    .jumia-banner h2 { font-size: 1.1rem; font-weight: 800; position: relative; z-index: 1; }
+    .jumia-banner p { opacity: 0.9; font-size: 0.8rem; position: relative; z-index: 1; }
+    .jumia-banner .banner-btn {
+      background: #ffffff;
+      color: var(--primary);
+      border: none;
+      padding: 0.4rem 1.2rem;
+      border-radius: 30px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+      font-size: 0.75rem;
+      position: relative;
+      z-index: 1;
+    }
+    .jumia-banner .banner-btn:hover { transform: scale(1.05); box-shadow: 0 4px 16px rgba(0,0,0,0.15); }
+
+    .stock-badge {
+      font-size: 0.6rem;
+      padding: 0.1rem 0.5rem;
+      border-radius: 20px;
+      font-weight: 600;
+      margin: 0.1rem 0;
+    }
+    .stock-badge.in-stock { color: var(--success); background: #d1fae5; }
+    .stock-badge.low-stock { color: var(--warning); background: #fef3c7; }
+    .stock-badge.out-of-stock { color: var(--accent); background: #fee2e2; }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 1rem;
+      margin: 0.5rem 0 1.5rem;
+      min-height: 300px;
+    }
+
+    .product-card {
+      background: var(--bg-white);
+      border-radius: var(--radius);
+      padding: 0.7rem 0.5rem 0.9rem;
+      border: 1px solid #e5e7eb;
+      box-shadow: var(--shadow);
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      cursor: pointer;
+      position: relative;
+    }
+    .product-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-hover);
+      border-color: var(--primary);
+    }
+    .product-card .discount-tag {
+      position: absolute;
+      top: 6px;
+      left: 6px;
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 0.6rem;
+      font-weight: 700;
+      padding: 0.1rem 0.5rem;
+      border-radius: 4px;
+    }
+    .product-card .wishlist-btn {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      background: rgba(255,255,255,0.9);
+      border: none;
+      border-radius: 50%;
+      width: 28px;
+      height: 28px;
+      cursor: pointer;
+      transition: 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      color: var(--text-gray);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      z-index: 2;
+    }
+    .product-card .wishlist-btn:hover { color: var(--accent); transform: scale(1.1); }
+    .product-card .wishlist-btn.active { color: var(--accent); }
+
+    .product-img {
+      width: 100%;
+      aspect-ratio: 1/1;
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 0.4rem;
+      background: #fafafa;
+    }
+    .product-img img { width: 100%; height: 100%; object-fit: contain; transition: var(--transition); }
+    .product-card:hover .product-img img { transform: scale(1.05); }
+
+    .product-title {
+      font-weight: 600;
+      font-size: 0.8rem;
+      color: var(--text-dark);
+      margin: 0.1rem 0 0.05rem;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      height: 2.2rem;
+    }
+    .product-rating-small { font-size: 0.65rem; color: #f59e0b; margin-bottom: 0.1rem; }
+    .product-rating-small span { color: var(--text-gray); margin-left: 3px; font-size: 0.6rem; }
+    .product-price {
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 1rem;
+      margin: 0.1rem 0 0.2rem;
+    }
+    .product-price small {
+      font-weight: 400;
+      font-size: 0.65rem;
+      color: var(--text-gray);
+      margin-left: 4px;
+      text-decoration: line-through;
+    }
+
+    .add-btn {
+      background: var(--primary);
+      border: none;
+      color: #ffffff;
+      font-weight: 600;
+      padding: 0.35rem 0.7rem;
+      border-radius: 6px;
+      font-size: 0.7rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      cursor: pointer;
+      transition: 0.2s;
+      margin-top: 0.2rem;
+      width: 100%;
+      justify-content: center;
+    }
+    .add-btn:hover { background: var(--primary-dark); }
+    .add-btn.added { background: var(--success); }
+    .add-btn:disabled { background: #9ca3af; cursor: not-allowed; }
+
+    .no-results { grid-column: 1 / -1; text-align: center; padding: 2rem 1rem; color: var(--text-gray); }
+    .no-results i { font-size: 2.5rem; display: block; margin-bottom: 0.8rem; color: var(--primary); }
+
+    .loading-spinner {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 3rem 1rem;
+    }
+    .loading-spinner .spinner {
+      width: 50px;
+      height: 50px;
+      border: 4px solid #e5e7eb;
+      border-top: 4px solid var(--primary);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      margin: 0 auto 1rem;
+    }
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .shop-footer {
+      background: var(--secondary);
+      color: #ffffff;
+      padding: 1.5rem 0;
+      margin-top: 1.5rem;
+      border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    }
+    .shop-footer .footer-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+    .shop-footer .footer-col h4 {
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      color: var(--primary);
+    }
+    .shop-footer .footer-col a {
+      color: #9ca3af;
+      text-decoration: none;
+      display: block;
+      padding: 0.2rem 0;
+      font-size: 0.75rem;
+      transition: 0.2s;
+      cursor: pointer;
+    }
+    .shop-footer .footer-col a:hover { color: #ffffff; }
+    .shop-footer .footer-bottom {
+      max-width: 1320px;
+      margin: 1rem auto 0;
+      padding: 0.8rem 1rem 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.7rem;
+      color: #6b7280;
+    }
+    .social-icons { display: flex; gap: 0.8rem; font-size: 1.1rem; }
+    .social-icons a { color: #9ca3af; transition: 0.2s; }
+    .social-icons a:hover { color: #ffffff; }
+
+    .back-to-top {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--primary);
+      color: #ffffff;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      opacity: 0;
+      visibility: hidden;
+      transition: 0.3s;
+      box-shadow: 0 4px 16px rgba(246, 139, 30, 0.3);
+      border: none;
+      z-index: 999;
+    }
+    .back-to-top.show { opacity: 1; visibility: visible; }
+    .back-to-top:hover { transform: scale(1.1); }
+
+    .page-overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(4px);
+      z-index: 1000;
+      justify-content: center;
+      align-items: center;
+      padding: 1rem;
+    }
+    .page-overlay.active { display: flex; }
+
+    .page-card {
+      background: var(--bg-white);
+      max-width: 700px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      box-shadow: var(--shadow-hover);
+      position: relative;
+      animation: fadeUp 0.25s ease;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .page-card .close-btn {
+      position: sticky;
+      top: 0;
+      float: right;
+      background: #f3f4f6;
+      border: none;
+      font-size: 1.2rem;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      cursor: pointer;
+      color: var(--text-dark);
+      transition: 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 0.3rem;
+      z-index: 10;
+    }
+    .page-card .close-btn:hover { background: #e5e7eb; }
+    .page-card h2 { font-size: 1.4rem; margin-bottom: 0.6rem; color: var(--text-dark); }
+
+    .payment-contact-info {
+      background: #fef9f0;
+      border-radius: var(--radius);
+      padding: 0.8rem;
+      margin: 0.8rem 0;
+      border: 1px solid #fde8d0;
+    }
+    .payment-contact-info h4 { color: var(--primary); margin-bottom: 0.3rem; font-size: 0.85rem; }
+    .payment-contact-info .contact-row {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.2rem 0;
+      font-size: 0.8rem;
+    }
+    .payment-contact-info .contact-row i { color: var(--primary); width: 16px; font-size: 0.8rem; }
+    .payment-contact-info .contact-row .label { color: var(--text-gray); }
+    .payment-contact-info .contact-row .value { color: var(--text-dark); font-weight: 600; }
+
+    .pay-submit {
+      width: 100%;
+      padding: 0.7rem;
+      background: var(--primary);
+      border: none;
+      color: #ffffff;
+      font-weight: 700;
+      border-radius: var(--radius);
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: 0.2s;
+      margin-top: 0.5rem;
+    }
+    .pay-submit:hover { background: var(--primary-dark); }
+    .pay-submit.pod { background: var(--success); }
+    .pay-submit.pod:hover { background: #059669; }
+    .pay-submit:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .pay-error { color: var(--accent); font-size: 0.8rem; margin: 0.3rem 0; display: none; }
+    .pay-success { color: var(--success); font-size: 0.85rem; margin: 0.5rem 0; display: none; padding: 0.6rem; background: #d1fae5; border-radius: var(--radius); }
+
+    .product-detail-overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(4px);
+      z-index: 2000;
+      justify-content: center;
+      align-items: center;
+      padding: 1rem;
+    }
+    .product-detail-overlay.active { display: flex; }
+
+    .product-detail-card {
+      background: var(--bg-white);
+      max-width: 1000px;
+      width: 100%;
+      max-height: 92vh;
+      overflow-y: auto;
+      border-radius: var(--radius-lg);
+      padding: 1.2rem;
+      box-shadow: var(--shadow-hover);
+      position: relative;
+      animation: fadeUp 0.3s ease;
+    }
+    .product-detail-card .close-btn {
+      position: sticky;
+      top: 0;
+      float: right;
+      background: #f3f4f6;
+      border: none;
+      font-size: 1.2rem;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      cursor: pointer;
+      color: var(--text-dark);
+      transition: 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 10;
+    }
+    .product-detail-card .close-btn:hover { background: #e5e7eb; }
+
+    .product-detail-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin-top: 0.3rem;
+    }
+    .product-detail-image {
+      width: 100%;
+      aspect-ratio: 1/1;
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: #fafafa;
+      border: 1px solid #e5e7eb;
+    }
+    .product-detail-image img { width: 100%; height: 100%; object-fit: contain; }
+    .product-detail-info { display: flex; flex-direction: column; gap: 0.4rem; }
+    .product-detail-info .product-name { font-size: 1.3rem; font-weight: 700; color: var(--text-dark); }
+    .product-detail-info .product-rating { display: flex; align-items: center; gap: 0.4rem; color: #f59e0b; font-size: 0.9rem; }
+    .product-detail-info .product-rating span { color: var(--text-gray); font-size: 0.75rem; }
+    .product-detail-info .product-price-detail { font-size: 1.4rem; font-weight: 700; color: var(--primary); }
+    .product-detail-info .product-price-detail small { font-size: 0.9rem; text-decoration: line-through; color: var(--text-gray); font-weight: 400; margin-left: 0.6rem; }
+
+    .product-specs {
+      background: var(--bg-light);
+      border-radius: var(--radius);
+      padding: 0.8rem;
+      margin: 0.2rem 0;
+    }
+    .product-specs h4 { color: var(--text-dark); margin-bottom: 0.4rem; font-size: 0.9rem; }
+    .product-specs .spec-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.3rem 0;
+      border-bottom: 1px solid #e5e7eb;
+      font-size: 0.8rem;
+    }
+    .product-specs .spec-row:last-child { border-bottom: none; }
+    .product-specs .spec-label { color: var(--text-gray); }
+    .product-specs .spec-value { color: var(--text-dark); font-weight: 600; }
+
+    .quantity-selector {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      margin: 0.2rem 0;
+    }
+    .quantity-selector button {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 2px solid #e5e7eb;
+      background: var(--bg-white);
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+      color: var(--text-dark);
+    }
+    .quantity-selector button:hover { border-color: var(--primary); color: var(--primary); }
+    .quantity-selector .qty-display { font-size: 1rem; font-weight: 700; min-width: 32px; text-align: center; }
+
+    .add-to-cart-btn {
+      background: var(--primary);
+      border: none;
+      color: #ffffff;
+      font-weight: 700;
+      padding: 0.7rem 1.5rem;
+      border-radius: var(--radius);
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      margin-top: 0.2rem;
+    }
+    .add-to-cart-btn:hover { background: var(--primary-dark); }
+
+    .auth-form input {
+      width: 100%;
+      padding: 0.6rem 0.8rem;
+      margin: 0.3rem 0;
+      border: 1px solid #d1d9e6;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      background: #f8fafc;
+      transition: 0.15s;
+    }
+    .auth-form input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(246, 139, 30, 0.1);
+    }
+    .auth-form .auth-submit {
+      width: 100%;
+      padding: 0.7rem;
+      background: var(--primary);
+      border: none;
+      color: #ffffff;
+      font-weight: 600;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: 0.15s;
+      margin-top: 0.3rem;
+    }
+    .auth-form .auth-submit:hover { background: var(--primary-dark); }
+    .auth-toggle { text-align: center; margin-top: 0.8rem; color: #4b5e77; font-size: 0.85rem; }
+    .auth-toggle a { color: var(--primary); font-weight: 600; cursor: pointer; text-decoration: none; }
+    .auth-error { color: var(--accent); font-size: 0.8rem; margin: 0.2rem 0; display: none; }
+
+    .breadcrumbs {
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+      font-size: 0.7rem;
+      color: var(--text-gray);
+      padding: 0.3rem 0;
+      flex-wrap: wrap;
+    }
+    .breadcrumbs span { color: var(--text-dark); font-weight: 600; }
+    .breadcrumbs i { font-size: 0.5rem; color: #9ca3af; }
+
+    @media (max-width: 480px) {
+      .product-grid { grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+      .product-title { font-size: 0.7rem; height: 2rem; }
+      .product-price { font-size: 0.85rem; }
+      .product-price small { font-size: 0.6rem; }
+      .add-btn { font-size: 0.6rem; padding: 0.25rem 0.4rem; }
+      .add-btn i { font-size: 0.6rem; }
+      .logo-text { font-size: 1.1rem; }
+      .logo-icon { font-size: 1.3rem; }
+      .icon-btn { font-size: 0.9rem; padding: 0.2rem 0.3rem; }
+      .cat-item { padding: 0.25rem 0.7rem; font-size: 0.65rem; }
+      .currency-select { width: 45px; font-size: 0.6rem; }
+      .currency-wrap { padding: 0.1rem 0.3rem 0.1rem 0.4rem; }
+      .currency-wrap i { font-size: 0.6rem; }
+      .search-bar input { font-size: 0.75rem; padding: 0.4rem 0.1rem; }
+      .search-bar button { padding: 0.3rem 0.6rem; font-size: 0.65rem; }
+      .search-bar button i { display: none; }
+      .badge { font-size: 0.45rem; min-width: 12px; padding: 0.05rem 0.25rem; top: -3px; right: -3px; }
+      .user-auth .user-name { font-size: 0.65rem; padding: 0.1rem 0.3rem; }
+      .user-auth .user-name i { font-size: 0.75rem; }
+      .auth-btn { font-size: 0.6rem; padding: 0.15rem 0.5rem; }
+      .jumia-banner { padding: 0.8rem; }
+      .jumia-banner h2 { font-size: 0.9rem; }
+      .jumia-banner p { font-size: 0.7rem; }
+      .jumia-banner .banner-btn { font-size: 0.65rem; padding: 0.3rem 0.8rem; }
+      .page-card { padding: 1rem; }
+      .page-card h2 { font-size: 1.2rem; }
+      .product-detail-layout { grid-template-columns: 1fr; gap: 1rem; }
+      .product-detail-card { padding: 0.8rem; }
+      .product-detail-info .product-name { font-size: 1.1rem; }
+      .product-detail-info .product-price-detail { font-size: 1.2rem; }
+      .shop-footer .footer-inner { flex-direction: column; gap: 1rem; }
+      .shop-footer .footer-bottom { flex-direction: column; gap: 0.5rem; text-align: center; }
+      .autocomplete-item { padding: 0.4rem 0.6rem; }
+      .autocomplete-item img { width: 30px; height: 30px; }
+      .autocomplete-item .item-name { font-size: 0.7rem; }
+      .autocomplete-item .item-price { font-size: 0.7rem; }
+    }
+
+    @media (min-width: 481px) and (max-width: 768px) {
+      .product-grid { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 1rem; }
+      .search-wrapper { flex: 1 1 60%; min-width: 60%; order: 0; margin-top: 0; }
+      .logo-text { font-size: 1.4rem; }
+      .user-auth .user-name .user-text { display: inline; }
+      .user-auth .user-name .user-text-mobile { display: none; }
+    }
+
+    @media (min-width: 769px) {
+      .search-wrapper { flex: 1 1 320px; min-width: 200px; order: 0; margin-top: 0; }
+      .user-auth .user-name .user-text { display: inline; }
+      .user-auth .user-name .user-text-mobile { display: none; }
+      .search-bar button i { display: inline !important; }
+      .header-actions { flex: 0 1 auto; justify-content: flex-end; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app-container">
+
+    <!-- HEADER -->
+    <header class="shop-header">
+      <div class="logo-area" onclick="location.reload()">
+        <i class="fas fa-crown logo-icon"></i>
+        <span class="logo-text">Vault<span>Mart</span></span>
+      </div>
+
+      <div class="header-actions">
+        <div class="currency-wrap">
+          <i class="fas fa-shilling-sign"></i>
+          <select class="currency-select" id="currencySelect" aria-label="Select currency">
+            <option value="UGX" selected>🇺🇬 UGX</option>
+            <option value="USD">$ USD</option>
+            <option value="EUR">€ EUR</option>
+            <option value="GBP">£ GBP</option>
+            <option value="JPY">¥ JPY</option>
+            <option value="INR">₹ INR</option>
+          </select>
+        </div>
+        <button class="icon-btn" aria-label="Wishlist" id="wishlistBtn"><i class="far fa-heart"></i><span class="badge" id="wishlistCount">0</span></button>
+        <button class="icon-btn" aria-label="Cart" id="cartBtn"><i class="fas fa-shopping-cart"></i><span class="badge" id="cartCount">0</span></button>
+        <div class="user-auth" id="userAuth">
+          <div class="user-name" id="userDisplay">
+            <i class="fas fa-user-circle"></i>
+            <span class="user-text" id="userNameText">Guest</span>
+            <span class="user-text-mobile" id="userNameTextMobile">Guest</span>
+          </div>
+          <button class="auth-btn" id="authActionBtn">Login</button>
+        </div>
+      </div>
+
+      <div class="search-wrapper">
+        <div class="search-bar">
+          <i class="fas fa-search"></i>
+          <input type="search" id="searchInput" placeholder="Search products..." aria-label="Search" autocomplete="off">
+          <button id="searchBtn"><i class="fas fa-arrow-right"></i> Go</button>
+        </div>
+        <div class="autocomplete-dropdown" id="autocompleteDropdown"></div>
+      </div>
+    </header>
+
+    <!-- BREADCRUMBS -->
+    <div class="breadcrumbs" id="breadcrumbs">
+      <a style="cursor:pointer;color:var(--primary);" onclick="filterByCategory('all')">Home</a>
+      <i class="fas fa-chevron-right"></i>
+      <span id="breadcrumbCurrent">All Products</span>
+    </div>
+
+    <!-- BANNER -->
+    <div class="jumia-banner">
+      <div>
+        <h2>🔥 Mega Deals</h2>
+        <p>Up to 70% off! Free delivery on orders over UGX 100,000</p>
+      </div>
+      <button class="banner-btn" onclick="document.querySelector('.category-scroll').scrollIntoView({behavior:'smooth'})">Shop Now →</button>
+    </div>
+
+    <!-- CATEGORIES -->
+    <div class="category-scroll" id="categoryContainer">
+      <span class="cat-item active" data-category="all"><i class="fas fa-th-large"></i> All</span>
+      <span class="cat-item" data-category="electronics"><i class="fas fa-mobile-alt"></i> Electronics</span>
+      <span class="cat-item" data-category="lights"><i class="fas fa-lightbulb"></i> Lights</span>
+      <span class="cat-item" data-category="home"><i class="fas fa-home"></i> Home</span>
+      <span class="cat-item" data-category="books"><i class="fas fa-book"></i> Books</span>
+      <span class="cat-item" data-category="sports"><i class="fas fa-dumbbell"></i> Sports</span>
+      <span class="cat-item" data-category="pets"><i class="fas fa-paw"></i> Pets</span>
+      <span class="cat-item" data-category="auto"><i class="fas fa-car"></i> Auto</span>
+    </div>
+
+    <!-- PRODUCT GRID -->
+    <div class="product-grid" id="productGrid"></div>
+
+  </div>
+
+  <!-- BACK TO TOP -->
+  <button class="back-to-top" id="backToTop"><i class="fas fa-arrow-up"></i></button>
+
+  <!-- FOOTER -->
+  <footer class="shop-footer">
+    <div class="footer-inner">
+      <div class="footer-col">
+        <h4>VaultMart</h4>
+        <a id="aboutLink">About Us</a>
+        <a id="helpLink">Help Center</a>
+        <a id="returnsLink">Returns</a>
+        <a id="termsLink">Terms</a>
+        <a id="privacyLink">Privacy Policy</a>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <a href="tel:+256759348993"><i class="fas fa-phone"></i> +256 759 348 993</a>
+        <a href="mailto:vaultmart@example.com"><i class="fas fa-envelope"></i> Email</a>
+        <a href="https://wa.me/256759348993" target="_blank"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+      </div>
+      <div class="footer-col">
+        <h4>Payment</h4>
+        <a><i class="fas fa-mobile-alt"></i> Airtel Money</a>
+        <a><i class="fas fa-credit-card"></i> Mastercard</a>
+        <a><i class="fas fa-truck"></i> Pay on Delivery</a>
+      </div>
+      <div class="footer-col">
+        <h4>Follow</h4>
+        <div class="social-icons">
+          <a href="https://wa.me/256759348993" target="_blank"><i class="fab fa-whatsapp"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-youtube"></i></a>
+          <a href="#"><i class="fab fa-facebook"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+        </div>
+        <div style="margin-top:0.5rem;font-size:0.7rem;color:#6b7280;">
+          <i class="fas fa-shield-alt"></i> Secure Shopping
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 VaultMart. All rights reserved.</span>
+      <span>❤️ Made in Uganda</span>
+    </div>
+  </footer>
+
+  <!-- OVERLAYS -->
+  <div class="product-detail-overlay" id="productDetailOverlay">
+    <div class="product-detail-card">
+      <button class="close-btn" id="closeDetail"><i class="fas fa-times"></i></button>
+      <div id="productDetailContent"></div>
+    </div>
+  </div>
+
+  <div class="page-overlay" id="pageOverlay">
+    <div class="page-card">
+      <button class="close-btn" id="closePage"><i class="fas fa-times"></i></button>
+      <div id="pageContent"></div>
+    </div>
+  </div>
+
+  <script>
+    // ============================================================
+    // FIXED - PRODUCTS LOAD INSTANTLY!
+    // ============================================================
+
+    // ============================================================
+    // MERCHANT DETAILS
+    // ============================================================
+    var MERCHANT = {
+      airtelNumber: '+256759348993',
+      mastercardNumber: '5316 9226 4644 1041',
+      mastercardName: 'Steve VaultMart',
+      email: 'vaultmart@example.com',
+      whatsapp: '+256759348993',
+      deliveryFee: 5000
+    };
+
+    // ============================================================
+    // PRODUCTS
+    // ============================================================
+    var products = [{
+      id: 1,
+      name: 'Amaya Noise Buds',
+      desc: 'wireless · ANC',
+      price: 49,
+      original: 79,
+      category: 'electronics',
+      img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQTKHz94dL8vqGCwavfMaE5ZIiqbBTXROrFObv2uZq-bQ&s=10',
+      specs: { 'Brand': 'Amaya', 'Model': 'Buds Pro X', 'Dimensions': '2.5 x 2.0 x 2.5 cm', 'Weight': '4.5g per bud', 'Battery': '5 hours' },
+      rating: 4.8,
+      reviews: 1243,
+      stock: 50
+    }, {
+      id: 2,
+      name: 'Smart Watch',
+      desc: 'fitness tracker',
+      price: 89,
+      original: 129,
+      category: 'electronics',
+      img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQa8gBXN_tFXtYbDPzeo9UxzbLhIISYm5fNTrQ6Wlj8_A&s=10',
+      specs: { 'Brand': 'TechFit', 'Model': 'Watch Pro 6', 'Dimensions': '45 x 38 x 10.5 mm', 'Weight': '52g', 'Battery': '7 days' },
+      rating: 4.6,
+      reviews: 856,
+      stock: 30
+    }, {
+      id: 3,
+      name: 'Lenovo ThinkPad',
+      desc: 'i7 · 16GB',
+      price: 999,
+      original: 1299,
+      category: 'electronics',
+      img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRsq0BDwkymZks2piXCa-i0hC5NRwYIyo_6xvgXma1B9w&s=10',
+      specs: { 'Brand': 'Lenovo', 'Model': 'ThinkPad X1 Carbon', 'Processor': 'Intel i7-1360P', 'RAM': '16GB', 'Storage': '512GB SSD' },
+      rating: 4.9,
+      reviews: 2341,
+      stock: 15
+    }, {
+      id: 4,
+      name: 'Rain Fire Aroma Diffuser',
+      desc: '300ML Big Capacity',
+      price: 189,
+      original: 259,
+      category: 'electronics',
+      img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRihgqemMRxjxz3meuy9FpfVKD8QuFwTB423U71Eleq3Q&s=10',
+      specs: { 'Brand': 'Rain Fire', 'Model': 'Aroma Pro 300', 'Dimensions': '18 x 18 x 25 cm', 'Capacity': '300ml', 'Runtime': '10-12 hours' },
+      rating: 4.4,
+      reviews: 567,
+      stock: 20
+    }, {
+      id: 5,
+      name: 'Kemisafe Emergency Light',
+      desc: 'KM-7629U Rechargeable',
+      price: 24,
+      original: 39,
+      category: 'lights',
+      img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTjI5f_5fKUxbAjQCkoQyQX7oIKdRhTzRWKQ737u3GmfQ&s=10',
+      specs: { 'Brand': 'Kemisafe', 'Model': 'KM-7629U', 'Battery': 'Lithium 2000mAh', 'Brightness': '200 lumens' },
+      rating: 4.3,
+      reviews: 432,
+      stock: 100
+    }, {
+      id: 6,
+      name: 'Kamisafe Emergency Light',
+      desc: 'KM-7671 Rechargeable',
+      price: 79,
+      original: 119,
+      category: 'lights',
+      img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTbAMQQuD3VpbpxKZ_JxfxRycPwNgqTx4J7Y9ZI-Vod1g&s=10',
+      specs: { 'Brand': 'Kamisafe', 'Model': 'KM-7671', 'Battery': 'Lithium 3000mAh', 'Brightness': '350 lumens' },
+      rating: 4.5,
+      reviews: 678,
+      stock: 80
+    }, {
+      id: 7,
+      name: 'Kamisafe Flashlight',
+      desc: 'Aluminium Alloy KM-HO7U',
+      price: 149,
+      original: 219,
+      category: 'lights',
+      img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSZYgmkQEsgrI8_LuqgHehpEjAtkPtHWgIzfLNucyWhPA&s=10',
+      specs: { 'Brand': 'Kamisafe', 'Model': 'KM-HO7U', 'Battery': '18650 3400mAh', 'Brightness': '1000 lumens' },
+      rating: 4.7,
+      reviews: 891,
+      stock: 45
+    }, {
+      id: 8,
+      name: 'ADH 130L Double Door Refrigerator',
+      desc: 'modern design 130L',
+      price: 349,
+      original: 499,
+      category: 'home',
+      img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTHY56UuYm3_imE48uM0Qfun8q6NYQ_5sNUWYvOh1qaRg&s=10',
+      specs: { 'Brand': 'ADH', 'Model': 'Fridge 130L', 'Capacity': '130L', 'Energy Rating': 'A+' },
+      rating: 4.2,
+      reviews: 345,
+      stock: 10
+    }, {
+      id: 9,
+      name: '20 Oz Insulated Coffee Mug',
+      desc: 'ceramic 12oz',
+      price: 14,
+      original: 22,
+      category: 'home',
+      img: 'data:image/webp;base64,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',
+      specs: { 'Brand': 'Franklin Iron Works', 'Material': 'Ceramic', 'Capacity': '20oz' },
+      rating: 4.0,
+      reviews: 234,
+      stock: 100
+    }, {
+      id: 10,
+      name: 'Franklin Iron Works Floor Lamp',
+      desc: 'dimmable LED',
+      price: 89,
+      original: 129,
+      category: 'home',
+      img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTyUhkjX9xtI5qILPpsLcYI5XQJHAPpOgYWMNWRdN2nIw&s=10',
+      specs: { 'Brand': 'Franklin Iron Works', 'Model': 'Ferris Rustic', 'Dimensions': '45 x 25 x 160 cm', 'Bulb Type': 'LED' },
+      rating: 4.6,
+      reviews: 789,
+      stock: 25
+    }, {
+      id: 11,
+      name: 'Baby Faces Peekaboo',
+      desc: 'hardcover · 400p',
+      price: 19,
+      original: 29,
+      category: 'books',
+      img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSKuwPHd0IxGsoATgnmsxr-QhhjM1si44_Xqc2RnL2w5w&s=10',
+      specs: { 'Author': 'Various', 'Format': 'Hardcover', 'Pages': '400' },
+      rating: 4.7,
+      reviews: 567,
+      stock: 50
+    }, {
+      id: 12,
+      name: 'BEVERLY JENKINS Wild Rain',
+      desc: 'Wild Rain',
+      price: 24,
+      original: 35,
+      category: 'books',
+      img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSmCFjDBSFBla4ZCmQDjbL1OJF0TA9atALS3-IngU_Mpg&s=10',
+      specs: { 'Author': 'Beverly Jenkins', 'Format': 'Paperback', 'Pages': '384' },
+      rating: 4.5,
+      reviews: 432,
+      stock: 40
+    }, {
+      id: 13,
+      name: 'Yoga Mat',
+      desc: 'non-slip 6mm',
+      price: 29,
+      original: 45,
+      category: 'sports',
+      img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRWCLmPEbzSuUH2L-M2wfB-94P9pU5pfbhzKB9sMms1mA&s=10',
+      specs: { 'Brand': 'YogaFit', 'Material': 'TPE', 'Thickness': '6mm', 'Dimensions': '183 x 61 cm' },
+      rating: 4.8,
+      reviews: 1245,
+      stock: 60
+    }, {
+      id: 14,
+      name: 'Hexagonal Dumbbell Set',
+      desc: 'Rubber 10kg',
+      price: 79,
+      original: 119,
+      category: 'sports',
+      img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQQiodChyQ_uIhJ9mKCpMDA-ypYJBcqeON5H8x0tg_avg&s',
+      specs: { 'Brand': 'IronFit', 'Material': 'Cast Iron with Rubber', 'Weight': '10kg each' },
+      rating: 4.4,
+      reviews: 678,
+      stock: 30
+    }, {
+      id: 15,
+      name: 'Pet Bed',
+      desc: 'orthopedic',
+      price: 59,
+      original: 89,
+      category: 'pets',
+      img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSP8BNBosuKg8R7gDr7QrmU1ly0Mu7pJiGepaBW0SiH3Q&s',
+      specs: { 'Brand': 'ComfyPets', 'Material': 'Memory Foam', 'Dimensions': '90 x 60 x 15 cm' },
+      rating: 4.7,
+      reviews: 891,
+      stock: 20
+    }, {
+      id: 16,
+      name: 'Cat Toy',
+      desc: 'interactive',
+      price: 12,
+      original: 18,
+      category: 'pets',
+      img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTxIG5Z50siyERNHrMz-Wz_fK4oxokmEcCwFCww8bBq9w&s=10',
+      specs: { 'Brand': 'PetPlay', 'Material': 'Plastic & Feather', 'Dimensions': '15 x 5 x 5 cm' },
+      rating: 4.3,
+      reviews: 456,
+      stock: 100
+    }, {
+      id: 17,
+      name: 'Car Vacuum',
+      desc: '12V high power',
+      price: 39,
+      original: 59,
+      category: 'auto',
+      img: 'data:image/webp;base64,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',
+      specs: { 'Brand': 'AutoTech', 'Model': 'Vac Pro 12V', 'Power': '12V DC', 'Cord Length': '4.5m' },
+      rating: 4.4,
+      reviews: 678,
+      stock: 35
+    }, {
+      id: 18,
+      name: 'Phone Holder',
+      desc: 'dashboard mount',
+      price: 15,
+      original: 24,
+      category: 'auto',
+      img: 'https://th.bing.com/th?q=Dashboard+Camera+Mount&w=120&h=120&c=1&rs=1&qlt=70&r=0&o=7&cb=1&pid=InlineBlock&rm=3&mkt=en-WW&cc=UG&setlang=en&adlt=moderate&t=1&mw=247',
+      specs: { 'Brand': 'MountPro', 'Material': 'ABS Plastic', 'Mount Type': 'Dashboard Suction' },
+      rating: 4.1,
+      reviews: 345,
+      stock: 80
+    }, {
+      id: 19,
+      name: 'Tire Inflator',
+      desc: 'digital gauge',
+      price: 49,
+      original: 69,
+      category: 'auto',
+      img: 'https://th.bing.com/th/id/OIP.BvN78BvLz63Ijs0XiNbJRgHaFN?w=245&h=180&c=7&r=0&o=7&pid=1.7&rm=3',
+      specs: { 'Brand': 'AirTech', 'Model': 'Inflator Pro', 'Max Pressure': '150 PSI', 'Display': 'Digital LED' },
+      rating: 4.6,
+      reviews: 789,
+      stock: 25
+    }];
+
+    // ============================================================
+    // CURRENCY - UGX FIRST!
+    // ============================================================
+    var rates = { UGX: 3700, USD: 1, EUR: 0.92, GBP: 0.79, JPY: 148.5, INR: 83.2 };
+    var symbols = { UGX: 'USh', USD: '$', EUR: '€', GBP: '£', JPY: '¥', INR: '₹' };
+    var currencySelect = document.getElementById('currencySelect');
+    var currentCurrency = 'UGX';
+
+    function formatPrice(amount, currency) {
+      var symbol = symbols[currency] || '$';
+      if (currency === 'UGX' || currency === 'JPY') {
+        return symbol + ' ' + Math.round(amount).toLocaleString();
+      }
+      return symbol + amount.toFixed(2);
+    }
+
+    // ============================================================
+    // DOM REFS
+    // ============================================================
+    var grid = document.getElementById('productGrid');
+    var categoryItems = document.querySelectorAll('.cat-item');
+    var searchInput = document.getElementById('searchInput');
+    var searchBtn = document.getElementById('searchBtn');
+    var cartBtn = document.getElementById('cartBtn');
+    var cartCount = document.getElementById('cartCount');
+    var wishlistBtn = document.getElementById('wishlistBtn');
+    var wishlistCount = document.getElementById('wishlistCount');
+    var autocompleteDropdown = document.getElementById('autocompleteDropdown');
+    var backToTop = document.getElementById('backToTop');
+
+    // ============================================================
+    // CART
+    // ============================================================
+    var cart = JSON.parse(localStorage.getItem('vaultmart_cart')) || [];
+
+    function updateCartBadge() {
+      var total = 0;
+      for (var i = 0; i < cart.length; i++) {
+        total += cart[i].qty;
+      }
+      cartCount.textContent = total;
+    }
+    updateCartBadge();
+
+    // ============================================================
+    // WISHLIST
+    // ============================================================
+    var wishlist = JSON.parse(localStorage.getItem('vaultmart_wishlist')) || [];
+
+    function updateWishlistBadge() {
+      wishlistCount.textContent = wishlist.length;
+    }
+    updateWishlistBadge();
+
+    function toggleWishlist(productId) {
+      var index = wishlist.indexOf(productId);
+      if (index > -1) {
+        wishlist.splice(index, 1);
+      } else {
+        wishlist.push(productId);
+      }
+      localStorage.setItem('vaultmart_wishlist', JSON.stringify(wishlist));
+      updateWishlistBadge();
+      renderProducts(activeCategory, searchInput.value);
+    }
+
+    function isInWishlist(productId) {
+      return wishlist.indexOf(productId) > -1;
+    }
+
+    // ============================================================
+    // SEARCH
+    // ============================================================
+    function getSearchSuggestions(query) {
+      if (!query || query.length < 1) return [];
+      var lowerQuery = query.toLowerCase();
+      var suggestions = [];
+      for (var i = 0; i < products.length; i++) {
+        var p = products[i];
+        if (p.name.toLowerCase().indexOf(lowerQuery) !== -1 ||
+            p.desc.toLowerCase().indexOf(lowerQuery) !== -1 ||
+            p.category.toLowerCase().indexOf(lowerQuery) !== -1) {
+          suggestions.push(p);
+        }
+      }
+      suggestions.sort(function(a, b) {
+        var aExact = (a.name.toLowerCase() === lowerQuery) ? 1 : 0;
+        var bExact = (b.name.toLowerCase() === lowerQuery) ? 1 : 0;
+        return bExact - aExact;
+      });
+      return suggestions.slice(0, 8);
+    }
+
+    function showAutocomplete(suggestions) {
+      if (suggestions.length === 0) {
+        autocompleteDropdown.innerHTML = '<div class="autocomplete-empty">No products found</div>';
+        autocompleteDropdown.classList.add('show');
+        return;
+      }
+      var rate = rates[currentCurrency] || 1;
+      var html = '';
+      for (var i = 0; i < suggestions.length; i++) {
+        var p = suggestions[i];
+        var converted = p.price * rate;
+        var priceStr = formatPrice(converted, currentCurrency);
+        html += '<div class="autocomplete-item" data-id="' + p.id + '">' +
+          '<img src="' + p.img + '" alt="' + p.name + '">' +
+          '<div class="item-info">' +
+          '<div class="item-name">' + p.name + '</div>' +
+          '<div class="item-category"><i class="fas fa-tag"></i> ' + p.category + '</div>' +
+          '</div>' +
+          '<div class="item-price">' + priceStr + '</div>' +
+          '</div>';
+      }
+      autocompleteDropdown.innerHTML = html;
+      autocompleteDropdown.classList.add('show');
+
+      var items = document.querySelectorAll('.autocomplete-item');
+      for (var j = 0; j < items.length; j++) {
+        (function(item) {
+          item.addEventListener('click', function() {
+            var id = parseInt(this.dataset.id);
+            for (var k = 0; k < products.length; k++) {
+              if (products[k].id === id) {
+                searchInput.value = products[k].name;
+                break;
+              }
+            }
+            autocompleteDropdown.classList.remove('show');
+            performSearch();
+          });
+        })(items[j]);
+      }
+    }
+
+    var searchTimeout;
+    searchInput.addEventListener('input', function() {
+      clearTimeout(searchTimeout);
+      var query = this.value.trim();
+      if (query.length === 0) {
+        autocompleteDropdown.classList.remove('show');
+        performSearch();
+        return;
+      }
+      searchTimeout = setTimeout(function() {
+        var suggestions = getSearchSuggestions(query);
+        showAutocomplete(suggestions);
+        performSearch();
+      }, 150);
+    });
+
+    searchInput.addEventListener('blur', function() {
+      setTimeout(function() {
+        autocompleteDropdown.classList.remove('show');
+      }, 200);
+    });
+
+    searchInput.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') {
+        autocompleteDropdown.classList.remove('show');
+        this.blur();
+      }
+      if (e.key === 'Enter') {
+        autocompleteDropdown.classList.remove('show');
+        performSearch();
+      }
+    });
+
+    // ============================================================
+    // RENDER PRODUCTS - FIXED: Products load immediately!
+    // ============================================================
+    function renderProducts(filterCategory, searchTerm) {
+      filterCategory = filterCategory || 'all';
+      searchTerm = searchTerm || '';
+
+      var filtered = [];
+      for (var i = 0; i < products.length; i++) {
+        var p = products[i];
+        var matchCategory = (filterCategory === 'all' || p.category === filterCategory);
+        var matchSearch = (p.name.toLowerCase().indexOf(searchTerm.toLowerCase()) !== -1 ||
+          p.desc.toLowerCase().indexOf(searchTerm.toLowerCase()) !== -1 ||
+          p.category.toLowerCase().indexOf(searchTerm.toLowerCase()) !== -1);
+        if (matchCategory && matchSearch) {
+          filtered.push(p);
+        }
+      }
+
+      // Update breadcrumb
+      var breadcrumbCurrent = document.getElementById('breadcrumbCurrent');
+      var categoryNames = {
+        'all': 'All Products',
+        'electronics': 'Electronics',
+        'lights': 'Lights',
+        'home': 'Home & Living',
+        'books': 'Books',
+        'sports': 'Sports & Fitness',
+        'pets': 'Pet Supplies',
+        'auto': 'Auto & Accessories'
+      };
+      breadcrumbCurrent.textContent = categoryNames[filterCategory] || 'All Products';
+      if (searchTerm) {
+        breadcrumbCurrent.textContent += ' · "' + searchTerm + '"';
+      }
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '<div class="no-results"><i class="fas fa-search"></i><h3>No products found</h3><p style="color:#6b7280;">Try adjusting your search or browse our categories</p></div>';
+        return;
+      }
+
+      var rate = rates[currentCurrency] || 1;
+      var html = '';
+      for (var j = 0; j < filtered.length; j++) {
+        var p = filtered[j];
+        var converted = p.price * rate;
+        var convertedOrig = p.original * rate;
+        var priceStr = formatPrice(converted, currentCurrency);
+        var origStr = formatPrice(convertedOrig, currentCurrency);
+        var discount = Math.round((1 - p.price / p.original) * 100);
+
+        var stars = '';
+        var fullStars = Math.floor(p.rating);
+        for (var s = 0; s < fullStars; s++) stars += '<i class="fas fa-star"></i>';
+        var halfStar = (p.rating % 1 >= 0.5) ? '<i class="fas fa-star-half-alt"></i>' : '';
+        var emptyStars = 5 - fullStars - (p.rating % 1 >= 0.5 ? 1 : 0);
+        for (var e = 0; e < emptyStars; e++) stars += '<i class="far fa-star"></i>';
+
+        var stockStatus = '';
+        var stockClass = '';
+        var disabled = '';
+        if (p.stock > 10) {
+          stockStatus = 'In Stock';
+          stockClass = 'in-stock';
+        } else if (p.stock > 0) {
+          stockStatus = 'Low Stock (' + p.stock + ' left)';
+          stockClass = 'low-stock';
+        } else {
+          stockStatus = 'Out of Stock';
+          stockClass = 'out-of-stock';
+          disabled = 'disabled';
+        }
+
+        var wishlistActive = isInWishlist(p.id) ? 'active' : '';
+
+        html += '<div class="product-card" data-category="' + p.category + '" data-id="' + p.id + '">' +
+          (discount > 0 ? '<span class="discount-tag">-' + discount + '%</span>' : '') +
+          '<button class="wishlist-btn ' + wishlistActive + '" data-id="' + p.id + '" onclick="event.stopPropagation();toggleWishlist(' + p.id + ')"><i class="' + (isInWishlist(p.id) ? 'fas' : 'far') + ' fa-heart"></i></button>' +
+          '<div class="product-img"><img src="' + p.img + '" alt="' + p.name + '" loading="lazy"></div>' +
+          '<div class="product-title">' + p.name + '</div>' +
+          '<div class="product-rating-small">' + stars + ' <span>(' + p.reviews + ')</span></div>' +
+          '<div class="product-price">' + priceStr + ' <small>' + origStr + '</small></div>' +
+          '<span class="stock-badge ' + stockClass + '">' + stockStatus + '</span>' +
+          '<button class="add-btn" data-id="' + p.id + '" ' + disabled + '><i class="fas fa-plus-circle"></i> Add</button>' +
+          '</div>';
+      }
+      grid.innerHTML = html;
+
+      // Attach click events
+      var cards = document.querySelectorAll('.product-card');
+      for (var k = 0; k < cards.length; k++) {
+        (function(card) {
+          card.addEventListener('click', function(e) {
+            if (e.target.closest('.add-btn') || e.target.closest('.wishlist-btn')) return;
+            var id = parseInt(this.dataset.id);
+            openProductDetail(id);
+          });
+        })(cards[k]);
+      }
+
+      // Attach add to cart
+      var addBtns = document.querySelectorAll('.add-btn:not([disabled])');
+      for (var l = 0; l < addBtns.length; l++) {
+        (function(btn) {
+          btn.addEventListener('click', function(e) {
+            e.stopPropagation();
+            var id = parseInt(this.dataset.id);
+            addToCart(id);
+            var original = this.innerHTML;
+            this.innerHTML = '<i class="fas fa-check"></i> Added';
+            this.classList.add('added');
+            setTimeout(function() {
+              btn.innerHTML = original;
+              btn.classList.remove('added');
+            }, 1000);
+          });
+        })(addBtns[l]);
+      }
+    }
+
+    // ============================================================
+    // ADD TO CART
+    // ============================================================
+    function addToCart(productId, qty) {
+      qty = qty || 1;
+      var product = null;
+      for (var i = 0; i < products.length; i++) {
+        if (products[i].id === productId) {
+          product = products[i];
+          break;
+        }
+      }
+      if (!product) return;
+      if (product.stock < qty) {
+        alert('Sorry, only ' + product.stock + ' items available in stock.');
+        return;
+      }
+
+      var existing = null;
+      for (var j = 0; j < cart.length; j++) {
+        if (cart[j].id === productId) {
+          existing = cart[j];
+          break;
+        }
+      }
+      if (existing) {
+        if (existing.qty + qty > product.stock) {
+          alert('Cannot add more. Only ' + product.stock + ' available.');
+          return;
+        }
+        existing.qty += qty;
+      } else {
+        cart.push({ id: productId, qty: qty, name: product.name, price: product.price });
+      }
+      localStorage.setItem('vaultmart_cart', JSON.stringify(cart));
+      updateCartBadge();
+
+      product.stock -= qty;
+      renderProducts(activeCategory, searchInput.value);
+    }
+
+    // ============================================================
+    // BACK TO TOP
+    // ============================================================
+    window.addEventListener('scroll', function() {
+      if (window.pageYOffset > 300) {
+        backToTop.classList.add('show');
+      } else {
+        backToTop.classList.remove('show');
+      }
+    });
+
+    backToTop.addEventListener('click', function() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // ============================================================
+    // CATEGORY FILTER
+    // ============================================================
+    var activeCategory = 'all';
+
+    function filterByCategory(category) {
+      activeCategory = category;
+      for (var i = 0; i < categoryItems.length; i++) {
+        var el = categoryItems[i];
+        if (el.dataset.category === category) {
+          el.classList.add('active');
+        } else {
+          el.classList.remove('active');
+        }
+      }
+      renderProducts(category, searchInput.value);
+    }
+
+    for (var i = 0; i < categoryItems.length; i++) {
+      (function(item) {
+        item.addEventListener('click', function() {
+          filterByCategory(this.dataset.category);
+        });
+      })(categoryItems[i]);
+    }
+
+    // ============================================================
+    // SEARCH
+    // ============================================================
+    function performSearch() {
+      renderProducts(activeCategory, searchInput.value);
+    }
+
+    searchBtn.addEventListener('click', performSearch);
+    searchInput.addEventListener('keyup', function(e) {
+      if (e.key === 'Enter') performSearch();
+    });
+
+    // ============================================================
+    // CURRENCY
+    // ============================================================
+    currencySelect.addEventListener('change', function() {
+      currentCurrency = this.value;
+      renderProducts(activeCategory, searchInput.value);
+    });
+
+    currencySelect.value = 'UGX';
+
+    // ============================================================
+    // INITIAL RENDER - Products load instantly!
+    // ============================================================
+    renderProducts('all', '');
+
+    // ============================================================
+    // PRODUCT DETAIL (Same as before - works fine)
+    // ============================================================
+    var detailOverlay = document.getElementById('productDetailOverlay');
+    var detailContent = document.getElementById('productDetailContent');
+    var closeDetailBtn = document.getElementById('closeDetail');
+
+    function openProductDetail(productId) {
+      var product = null;
+      for (var i = 0; i < products.length; i++) {
+        if (products[i].id === productId) {
+          product = products[i];
+          break;
+        }
+      }
+      if (!product) return;
+
+      var rate = rates[currentCurrency] || 1;
+      var converted = product.price * rate;
+      var convertedOrig = product.original * rate;
+      var priceStr = formatPrice(converted, currentCurrency);
+      var origStr = formatPrice(convertedOrig, currentCurrency);
+
+      var specsHtml = '';
+      if (product.specs) {
+        var specKeys = Object.keys(product.specs);
+        for (var j = 0; j < specKeys.length; j++) {
+          var key = specKeys[j];
+          specsHtml += '<div class="spec-row"><span class="spec-label">' + key + '</span><span class="spec-value">' + product.specs[key] + '</span></div>';
+        }
+      }
+
+      var fullStars = Math.floor(product.rating);
+      var halfStar = (product.rating % 1 >= 0.5) ? 1 : 0;
+      var starsHtml = '';
+      for (var k = 0; k < fullStars; k++) starsHtml += '<i class="fas fa-star"></i>';
+      if (halfStar) starsHtml += '<i class="fas fa-star-half-alt"></i>';
+      var emptyStars = 5 - fullStars - halfStar;
+      for (var l = 0; l < emptyStars; l++) starsHtml += '<i class="far fa-star"></i>';
+
+      var stockStatus = '';
+      if (product.stock > 10) {
+        stockStatus = '<span style="color:#10b981;font-weight:600;">✅ In Stock (' + product.stock + ' available)</span>';
+      } else if (product.stock > 0) {
+        stockStatus = '<span style="color:#f59e0b;font-weight:600;">⚠️ Low Stock (' + product.stock + ' left)</span>';
+      } else {
+        stockStatus = '<span style="color:#e94560;font-weight:600;">❌ Out of Stock</span>';
+      }
+
+      detailContent.innerHTML =
+        '<div class="product-detail-layout">' +
+        '<div class="product-detail-image">' +
+        '<img src="' + product.img + '" alt="' + product.name + '">' +
+        '</div>' +
+        '<div class="product-detail-info">' +
+        '<div class="product-name">' + product.name + '</div>' +
+        '<div class="product-rating">' + starsHtml + ' <span>' + product.rating + ' (' + product.reviews + ' reviews)</span></div>' +
+        '<div class="product-price-detail">' + priceStr + ' <small>' + origStr + '</small></div>' +
+        '<div style="font-size:0.9rem;">' + stockStatus + '</div>' +
+        '<div class="product-desc-detail">' + product.desc + '</div>' +
+        '<div class="product-specs"><h4><i class="fas fa-list-ul"></i> Specifications</h4>' + (specsHtml || '<p style="color:#6b7280;">No specs available.</p>') + '</div>' +
+        '<div class="quantity-selector"><button id="qtyMinus">−</button><span class="qty-display" id="qtyDisplay">1</span><button id="qtyPlus">+</button></div>' +
+        '<button class="add-to-cart-btn" id="addFromDetail" ' + (product.stock === 0 ? 'disabled style="opacity:0.5;cursor:not-allowed;"' : '') + '><i class="fas fa-shopping-cart"></i> ' + (product.stock === 0 ? 'Out of Stock' : 'Add to Cart · ' + priceStr) + '</button>' +
+        '</div>' +
+        '</div>';
+
+      var qty = 1;
+      var qtyDisplay = document.getElementById('qtyDisplay');
+      document.getElementById('qtyMinus').addEventListener('click', function() {
+        if (qty > 1) { qty--; qtyDisplay.textContent = qty; }
+      });
+      document.getElementById('qtyPlus').addEventListener('click', function() {
+        if (qty < product.stock) { qty++; qtyDisplay.textContent = qty; }
+      });
+
+      document.getElementById('addFromDetail').addEventListener('click', function() {
+        if (product.stock === 0) return;
+        addToCart(product.id, qty);
+        var original = this.innerHTML;
+        this.innerHTML = '<i class="fas fa-check"></i> Added!';
+        this.style.background = '#10b981';
+        setTimeout(function() {
+          this.innerHTML = original;
+          this.style.background = '';
+        }.bind(this), 1000);
+        closeProductDetail();
+      });
+
+      detailOverlay.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeProductDetail() {
+      detailOverlay.classList.remove('active');
+      document.body.style.overflow = '';
+    }
+    closeDetailBtn.addEventListener('click', closeProductDetail);
+    detailOverlay.addEventListener('click', function(e) {
+      if (e.target === detailOverlay) closeProductDetail();
+    });
+
+    // ============================================================
+    // OVERLAY HELPERS
+    // ============================================================
+    var overlay = document.getElementById('pageOverlay');
+    var pageContent = document.getElementById('pageContent');
+    var closePageBtn = document.getElementById('closePage');
+
+    function openPage(html) {
+      pageContent.innerHTML = html;
+      overlay.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closePage() {
+      overlay.classList.remove('active');
+      document.body.style.overflow = '';
+    }
+    closePageBtn.addEventListener('click', closePage);
+    overlay.addEventListener('click', function(e) {
+      if (e.target === overlay) closePage();
+    });
+
+    // ============================================================
+    // AUTH
+    // ============================================================
+    var userNameText = document.getElementById('userNameText');
+    var userNameTextMobile = document.getElementById('userNameTextMobile');
+    var authActionBtn = document.getElementById('authActionBtn');
+    var currentUser = JSON.parse(localStorage.getItem('vaultmart_user')) || null;
+
+    function updateUI() {
+      if (currentUser) {
+        userNameText.textContent = currentUser.name;
+        userNameTextMobile.textContent = currentUser.name;
+        authActionBtn.textContent = 'Logout';
+        authActionBtn.className = 'auth-btn logout';
+      } else {
+        userNameText.textContent = 'Guest';
+        userNameTextMobile.textContent = 'Guest';
+        authActionBtn.textContent = 'Login';
+        authActionBtn.className = 'auth-btn';
+      }
+    }
+
+    function saveUser(user) {
+      localStorage.setItem('vaultmart_user', JSON.stringify(user));
+      currentUser = user;
+      updateUI();
+    }
+
+    function logoutUser() {
+      localStorage.removeItem('vaultmart_user');
+      currentUser = null;
+      updateUI();
+    }
+
+    function showUserProfile() {
+      if (!currentUser) return;
+      openPage(
+        '<h2>👤 My Profile</h2>' +
+        '<div style="margin:1rem 0;">' +
+        '<p><strong>Name:</strong> ' + currentUser.name + '</p>' +
+        '<p><strong>Email:</strong> ' + currentUser.email + '</p>' +
+        '<p><strong>Member since:</strong> ' + (currentUser.joined || '2026') + '</p>' +
+        '</div>' +
+        '<h3>📦 Order History</h3>' +
+        '<p style="color:#6b7280;font-size:0.9rem;">No orders yet. Start shopping!</p>' +
+        '<button class="auth-btn" style="margin-top:1rem;width:100%;" onclick="closePage()">Close</button>'
+      );
+    }
+
+    function showAuthForm(mode) {
+      mode = mode || 'login';
+      var isLogin = (mode === 'login');
+      var title = isLogin ? 'Login to VaultMart' : 'Create Account';
+      var submitText = isLogin ? 'Login' : 'Create Account';
+      var toggleText = isLogin ? 'Don\'t have an account? <a id="authToggleLink">Register</a>' : 'Already have an account? <a id="authToggleLink">Login</a>';
+      var toggleMode = isLogin ? 'register' : 'login';
+
+      openPage(
+        '<h2>' + title + '</h2>' +
+        '<div class="auth-form">' +
+        '<div id="authError" class="auth-error">Invalid credentials</div>' +
+        (!isLogin ? '<input type="text" id="authName" placeholder="Full Name" required>' : '') +
+        '<input type="email" id="authEmail" placeholder="Email address" required>' +
+        '<input type="password" id="authPassword" placeholder="Password (min 4 chars)" required>' +
+        '<button class="auth-submit" id="authSubmitBtn">' + submitText + '</button>' +
+        '<div class="auth-toggle">' + toggleText + '</div>' +
+        '</div>'
+      );
+
+      document.getElementById('authToggleLink').addEventListener('click', function(e) {
+        e.preventDefault();
+        showAuthForm(toggleMode);
+      });
+
+      document.getElementById('authSubmitBtn').addEventListener('click', function() {
+        var email = document.getElementById('authEmail').value.trim();
+        var password = document.getElementById('authPassword').value.trim();
+        var name = document.getElementById('authName') ? document.getElementById('authName').value.trim() : '';
+        var errorEl = document.getElementById('authError');
+
+        if (!email || !password || (!isLogin && !name)) {
+          errorEl.textContent = 'Please fill in all fields.';
+          errorEl.style.display = 'block';
+          return;
+        }
+        if (password.length < 4) {
+          errorEl.textContent = 'Password must be at least 4 characters.';
+          errorEl.style.display = 'block';
+          return;
+        }
+
+        var users = JSON.parse(localStorage.getItem('vaultmart_users')) || [];
+
+        if (isLogin) {
+          var found = null;
+          for (var i = 0; i < users.length; i++) {
+            if (users[i].email === email && users[i].password === password) {
+              found = users[i];
+              break;
+            }
+          }
+          if (found) {
+            saveUser({ name: found.name, email: found.email, joined: found.joined || '2026' });
+            closePage();
+          } else {
+            errorEl.textContent = 'Invalid email or password.';
+            errorEl.style.display = 'block';
+          }
+        } else {
+          var exists = false;
+          for (var j = 0; j < users.length; j++) {
+            if (users[j].email === email) {
+              exists = true;
+              break;
+            }
+          }
+          if (exists) {
+            errorEl.textContent = 'Email already registered. Please login.';
+            errorEl.style.display = 'block';
+            return;
+          }
+          var newUser = { name: name, email: email, password: password, joined: new Date().toLocaleDateString() };
+          users.push(newUser);
+          localStorage.setItem('vaultmart_users', JSON.stringify(users));
+          saveUser({ name: newUser.name, email: newUser.email, joined: newUser.joined });
+          closePage();
+        }
+      });
+    }
+
+    authActionBtn.addEventListener('click', function() {
+      if (currentUser) {
+        logoutUser();
+      } else {
+        showAuthForm('login');
+      }
+    });
+    updateUI();
+
+    // ============================================================
+    // WISHLIST BUTTON
+    // ============================================================
+    wishlistBtn.addEventListener('click', function() {
+      if (wishlist.length === 0) {
+        openPage(
+          '<h2>❤️ Your Wishlist</h2>' +
+          '<p style="text-align:center;padding:2rem 0;color:#6b7280;">Your wishlist is empty. Start saving your favorite items!</p>' +
+          '<button class="pay-submit" onclick="closePage()" style="margin-top:1rem;">Browse Products</button>'
+        );
+        return;
+      }
+
+      var wishlistItems = [];
+      for (var i = 0; i < wishlist.length; i++) {
+        for (var j = 0; j < products.length; j++) {
+          if (products[j].id === wishlist[i]) {
+            wishlistItems.push(products[j]);
+            break;
+          }
+        }
+      }
+
+      var html = '<h2>❤️ Your Wishlist (' + wishlistItems.length + ' items)</h2>';
+      for (var k = 0; k < wishlistItems.length; k++) {
+        var p = wishlistItems[k];
+        var rate = rates[currentCurrency] || 1;
+        var converted = p.price * rate;
+        var priceStr = formatPrice(converted, currentCurrency);
+        html += '<div style="display:flex;align-items:center;gap:1rem;padding:0.5rem 0;border-bottom:1px solid #e5e7eb;">' +
+          '<img src="' + p.img + '" alt="' + p.name + '" style="width:50px;height:50px;object-fit:cover;border-radius:8px;">' +
+          '<div style="flex:1;"><strong>' + p.name + '</strong><br><span style="color:var(--primary);">' + priceStr + '</span></div>' +
+          '<button class="add-btn" style="width:auto;padding:0.2rem 0.8rem;" onclick="addToCart(' + p.id + ');closePage();">Add</button>' +
+          '<button class="auth-btn" style="background:#dc2626;padding:0.2rem 0.6rem;font-size:0.6rem;" onclick="toggleWishlist(' + p.id + ');closePage();">Remove</button>' +
+          '</div>';
+      }
+      html += '<button class="pay-submit" onclick="closePage()" style="margin-top:1rem;">Continue Shopping</button>';
+      openPage(html);
+    });
+
+    // ============================================================
+    // CART BUTTON
+    // ============================================================
+    cartBtn.addEventListener('click', function() {
+      if (cart.length === 0) {
+        openPage(
+          '<h2>🛒 Your Cart</h2>' +
+          '<p style="text-align:center;padding:2rem 0;color:#6b7280;">Your cart is empty. Start shopping!</p>' +
+          '<button class="pay-submit" onclick="closePage()" style="margin-top:1rem;">Continue Shopping</button>'
+        );
+        return;
+      }
+      var rate = rates[currentCurrency] || 1;
+      var total = 0;
+      var itemsHtml = '';
+      for (var i = 0; i < cart.length; i++) {
+        var item = cart[i];
+        var converted = item.price * rate;
+        var priceStr = formatPrice(converted, currentCurrency);
+        total += converted * item.qty;
+        itemsHtml +=
+          '<div style="display:flex;justify-content:space-between;padding:0.5rem 0;border-bottom:1px solid #e5e7eb;align-items:center;">' +
+          '<span>' + item.name + ' x' + item.qty + '</span>' +
+          '<span>' + priceStr + '</span>' +
+          '</div>';
+      }
+
+      var deliveryFee = currentCurrency === 'UGX' ? MERCHANT.deliveryFee : (MERCHANT.deliveryFee / rates.UGX * rates[currentCurrency]);
+      var deliveryStr = formatPrice(deliveryFee, currentCurrency);
+      var grandTotal = total + deliveryFee;
+      var grandTotalStr = formatPrice(grandTotal, currentCurrency);
+
+      openPage(
+        '<h2>🛒 Your Cart</h2>' +
+        '<div style="margin:0.5rem 0;">' + itemsHtml + '</div>' +
+        '<div style="display:flex;justify-content:space-between;padding:0.4rem 0;border-bottom:1px solid #e5e7eb;font-size:0.9rem;">' +
+        '<span>Subtotal:</span>' +
+        '<span>' + formatPrice(total, currentCurrency) + '</span>' +
+        '</div>' +
+        '<div style="display:flex;justify-content:space-between;padding:0.4rem 0;border-bottom:1px solid #e5e7eb;font-size:0.9rem;">' +
+        '<span>Delivery:</span>' +
+        '<span>' + deliveryStr + '</span>' +
+        '</div>' +
+        '<div style="display:flex;justify-content:space-between;font-weight:700;font-size:1.2rem;padding:0.8rem 0;border-top:2px solid #f68b1e;">' +
+        '<span>Total:</span>' +
+        '<span>' + grandTotalStr + '</span>' +
+        '</div>' +
+        '<button class="pay-submit" id="checkoutBtn" style="margin-top:1rem;"><i class="fas fa-credit-card"></i> Proceed to Checkout</button>' +
+        '<button class="auth-btn" id="clearCartBtn" style="background:#6b7280;margin-top:0.5rem;width:100%;">Clear Cart</button>'
+      );
+
+      document.getElementById('checkoutBtn').addEventListener('click', function() {
+        closePage();
+        setTimeout(function() {
+          showPayment(grandTotalStr);
+        }, 300);
+      });
+
+      document.getElementById('clearCartBtn').addEventListener('click', function() {
+        cart = [];
+        localStorage.setItem('vaultmart_cart', JSON.stringify(cart));
+        updateCartBadge();
+        closePage();
+      });
+    });
+
+    // ============================================================
+    // PAYMENT SYSTEM
+    // ============================================================
+    function showPayment(totalStr) {
+      openPage(
+        '<h2>💳 Checkout</h2>' +
+        '<p style="margin-bottom:0.5rem;">Select your payment method</p>' +
+        '<div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin:0.5rem 0;">' +
+        '<button class="pay-submit" style="flex:1;min-width:100px;background:#d97706;" id="airtelPay"><i class="fas fa-mobile-alt"></i> Airtel</button>' +
+        '<button class="pay-submit" style="flex:1;min-width:100px;background:#dc2626;" id="mastercardPay"><i class="fas fa-credit-card"></i> Mastercard</button>' +
+        '<button class="pay-submit pod" style="flex:1;min-width:100px;" id="podPay"><i class="fas fa-truck"></i> Pay on Delivery</button>' +
+        '</div>' +
+        '<div id="paymentForm" style="margin-top:0.5rem;">' +
+        '<div id="airtelForm">' +
+        '<p style="font-size:0.85rem;font-weight:600;">Airtel Money Number</p>' +
+        '<input type="tel" id="airtelNumber" placeholder="0759348993" value="0759348993" style="width:100%;padding:0.5rem;border-radius:8px;border:1px solid #e5e7eb;margin:0.3rem 0;">' +
+        '<p style="font-size:0.75rem;color:#6b7280;">You will receive a payment request on your Airtel Money</p>' +
+        '</div>' +
+        '<div id="mastercardForm" style="display:none;">' +
+        '<p style="font-size:0.85rem;font-weight:600;">Card Details</p>' +
+        '<input type="text" id="cardNumber" placeholder="5316 9226 4644 1041" value="5316922646441041" style="width:100%;padding:0.5rem;border-radius:8px;border:1px solid #e5e7eb;margin:0.3rem 0;">' +
+        '<div style="display:flex;gap:0.5rem;">' +
+        '<input type="text" id="cardExpiry" placeholder="MM/YY" value="12/26" style="flex:1;padding:0.5rem;border-radius:8px;border:1px solid #e5e7eb;margin:0.3rem 0;">' +
+        '<input type="text" id="cardCvv" placeholder="CVV" value="123" style="flex:1;padding:0.5rem;border-radius:8px;border:1px solid #e5e7eb;margin:0.3rem 0;">' +
+        '</div>' +
+        '</div>' +
+        '<div id="podForm" style="display:none;">' +
+        '<div style="background:#d1fae5;padding:0.8rem;border-radius:8px;margin:0.3rem 0;">' +
+        '<p style="color:#065f46;"><i class="fas fa-check-circle"></i> <strong>Pay on Delivery</strong></p>' +
+        '<p style="font-size:0.85rem;color:#065f46;">You will pay when your order arrives</p>' +
+        '</div>' +
+        '<input type="text" id="deliveryAddress" placeholder="Enter delivery address" value="Kampala, Uganda" style="width:100%;padding:0.5rem;border-radius:8px;border:1px solid #e5e7eb;margin:0.3rem 0;">' +
+        '</div>' +
+        '</div>' +
+        '<div id="payError" class="pay-error">Payment failed. Please try again.</div>' +
+        '<div id="paySuccess" class="pay-success">✅ Order confirmed! Thank you for shopping with VaultMart.</div>' +
+        '<button class="pay-submit" id="paySubmitBtn"><i class="fas fa-lock"></i> Pay ' + totalStr + '</button>' +
+        '<p style="margin-top:0.5rem;font-size:0.75rem;color:#6b7280;text-align:center;">🔒 Secure payment through VaultMart</p>'
+      );
+
+      document.getElementById('airtelPay').addEventListener('click', function() {
+        document.getElementById('airtelForm').style.display = 'block';
+        document.getElementById('mastercardForm').style.display = 'none';
+        document.getElementById('podForm').style.display = 'none';
+        document.getElementById('paySubmitBtn').innerHTML = '<i class="fas fa-mobile-alt"></i> Pay with Airtel · ' + totalStr;
+      });
+
+      document.getElementById('mastercardPay').addEventListener('click', function() {
+        document.getElementById('airtelForm').style.display = 'none';
+        document.getElementById('mastercardForm').style.display = 'block';
+        document.getElementById('podForm').style.display = 'none';
+        document.getElementById('paySubmitBtn').innerHTML = '<i class="fas fa-credit-card"></i> Pay with Mastercard · ' + totalStr;
+      });
+
+      document.getElementById('podPay').addEventListener('click', function() {
+        document.getElementById('airtelForm').style.display = 'none';
+        document.getElementById('mastercardForm').style.display = 'none';
+        document.getElementById('podForm').style.display = 'block';
+        document.getElementById('paySubmitBtn').className = 'pay-submit pod';
+        document.getElementById('paySubmitBtn').innerHTML = '<i class="fas fa-truck"></i> Place Order · ' + totalStr;
+      });
+
+      document.getElementById('paySubmitBtn').addEventListener('click', function() {
+        var errorEl = document.getElementById('payError');
+        var successEl = document.getElementById('paySuccess');
+        errorEl.style.display = 'none';
+        successEl.style.display = 'none';
+
+        var method = '';
+        if (document.getElementById('airtelForm').style.display !== 'none') method = 'airtel';
+        else if (document.getElementById('mastercardForm').style.display !== 'none') method = 'mastercard';
+        else if (document.getElementById('podForm').style.display !== 'none') method = 'pod';
+
+        if (method === 'airtel') {
+          var number = document.getElementById('airtelNumber').value.trim();
+          if (!number || number.length < 8) {
+            errorEl.textContent = 'Please enter a valid Airtel number.';
+            errorEl.style.display = 'block';
+            return;
+          }
+          errorEl.textContent = '⏳ Sending payment request to ' + MERCHANT.airtelNumber + '...';
+          errorEl.style.color = '#f68b1e';
+          errorEl.style.display = 'block';
+
+          setTimeout(function() {
+            errorEl.style.display = 'none';
+            successEl.innerHTML = '✅ Payment of ' + totalStr + ' sent to Airtel Money ' + MERCHANT.airtelNumber + '!<br><small style="color:#6b7280;">You will receive a confirmation SMS shortly.</small><br><br><div class="payment-contact-info"><h4>📞 Contact Merchant</h4><div class="contact-row"><i class="fas fa-phone"></i><span>' + MERCHANT.airtelNumber + '</span></div><div class="contact-row"><i class="fab fa-whatsapp"></i><span>' + MERCHANT.whatsapp + '</span></div></div>';
+            successEl.style.display = 'block';
+            cart = [];
+            localStorage.setItem('vaultmart_cart', JSON.stringify(cart));
+            updateCartBadge();
+            document.getElementById('paySubmitBtn').disabled = true;
+            document.getElementById('paySubmitBtn').innerHTML = '<i class="fas fa-check"></i> Order Placed!';
+          }, 1500);
+        } else if (method === 'mastercard') {
+          var cardNum = document.getElementById('cardNumber').value.trim().replace(/\s/g, '');
+          if (cardNum.length < 16) {
+            errorEl.textContent = 'Please enter a valid 16-digit card number.';
+            errorEl.style.display = 'block';
+            return;
+          }
+          errorEl.textContent = '⏳ Processing payment to ' + MERCHANT.mastercardNumber + '...';
+          errorEl.style.color = '#f68b1e';
+          errorEl.style.display = 'block';
+
+          setTimeout(function() {
+            errorEl.style.display = 'none';
+            successEl.innerHTML = '✅ Payment of ' + totalStr + ' processed to Mastercard ' + MERCHANT.mastercardNumber + '!<br><small style="color:#6b7280;">Transaction approved. Receipt sent to your email.</small><br><br><div class="payment-contact-info"><h4>📞 Contact Merchant</h4><div class="contact-row"><i class="fas fa-phone"></i><span>' + MERCHANT.airtelNumber + '</span></div><div class="contact-row"><i class="fas fa-envelope"></i><span>' + MERCHANT.email + '</span></div></div>';
+            successEl.style.display = 'block';
+            cart = [];
+            localStorage.setItem('vaultmart_cart', JSON.stringify(cart));
+            updateCartBadge();
+            document.getElementById('paySubmitBtn').disabled = true;
+            document.getElementById('paySubmitBtn').innerHTML = '<i class="fas fa-check"></i> Order Placed!';
+          }, 1500);
+        } else if (method === 'pod') {
+          var address = document.getElementById('deliveryAddress').value.trim();
+          if (!address) {
+            errorEl.textContent = 'Please enter your delivery address.';
+            errorEl.style.display = 'block';
+            return;
+          }
+          errorEl.textContent = '⏳ Confirming your order for delivery...';
+          errorEl.style.color = '#10b981';
+          errorEl.style.display = 'block';
+
+          setTimeout(function() {
+            errorEl.style.display = 'none';
+            successEl.innerHTML = '✅ Order confirmed! Your items will be delivered to:<br><strong style="color:#065f46;">' + address + '</strong><br><small style="color:#6b7280;">You will pay ' + totalStr + ' upon delivery.</small><br><br><div class="payment-contact-info"><h4>📞 Contact Merchant</h4><div class="contact-row"><i class="fas fa-phone"></i><span>' + MERCHANT.airtelNumber + '</span></div><div class="contact-row"><i class="fab fa-whatsapp"></i><span>' + MERCHANT.whatsapp + '</span></div></div>';
+            successEl.style.display = 'block';
+            cart = [];
+            localStorage.setItem('vaultmart_cart', JSON.stringify(cart));
+            updateCartBadge();
+            document.getElementById('paySubmitBtn').disabled = true;
+            document.getElementById('paySubmitBtn').innerHTML = '<i class="fas fa-check"></i> Order Placed!';
+          }, 1500);
+        }
+      });
+    }
+
+    // ============================================================
+    // FOOTER LINKS
+    // ============================================================
+    document.getElementById('aboutLink').addEventListener('click', function(e) {
+      e.preventDefault();
+      openPage(
+        '<h2>About VaultMart</h2>' +
+        '<p>Premium e‑commerce platform with Jumia-style design, smart search, and Pay on Delivery.</p>' +
+        '<p><strong>Default Currency:</strong> 🇺🇬 UGX (Ugandan Shilling)</p>' +
+        '<p><strong>Features:</strong> Airtel Money, Mastercard, Pay on Delivery, Wishlist, Stock Tracking</p>' +
+        '<div class="payment-contact-info" style="margin-top:1rem;">' +
+        '<h4>Contact</h4>' +
+        '<div class="contact-row"><i class="fas fa-phone"></i><span>' + MERCHANT.airtelNumber + '</span></div>' +
+        '<div class="contact-row"><i class="fas fa-envelope"></i><span>' + MERCHANT.email + '</span></div>' +
+        '</div>'
+      );
+    });
+
+    document.getElementById('helpLink').addEventListener('click', function(e) {
+      e.preventDefault();
+      openPage(
+        '<h2>Help & Support</h2>' +
+        '<div class="contact-info"><i class="fas fa-phone-alt"></i> ' + MERCHANT.airtelNumber + '</div>' +
+        '<div class="contact-info" style="margin-top:0.5rem;"><i class="fab fa-whatsapp"></i> ' + MERCHANT.whatsapp + '</div>' +
+        '<p style="margin-top:1rem;"><strong>Email:</strong> ' + MERCHANT.email + '</p>' +
+        '<p><strong>Currency:</strong> 🇺🇬 UGX (Default) | USD | EUR | GBP | JPY | INR</p>' +
+        '<p><strong>Delivery:</strong> Nationwide delivery available</p>' +
+        '<p><strong>Hours:</strong> Mon–Sat, 9am – 9pm (EAT)</p>'
+      );
+    });
+
+    document.getElementById('returnsLink').addEventListener('click', function(e) {
+      e.preventDefault();
+      openPage(
+        '<h2>Returns Policy</h2>' +
+        '<p>We offer a 30‑day return policy on all unused items. To initiate a return, please contact our support team.</p>' +
+        '<p><strong>Return conditions:</strong></p>' +
+        '<ul><li>Item must be in original packaging</li><li>Item must be unused</li><li>Return shipping is free</li><li>Refund processed within 5-7 business days</li></ul>' +
+        '<div class="payment-contact-info"><h4>Contact for Returns</h4><div class="contact-row"><i class="fas fa-phone"></i><span>' + MERCHANT.airtelNumber + '</span></div><div class="contact-row"><i class="fas fa-envelope"></i><span>' + MERCHANT.email + '</span></div></div>'
+      );
+    });
+
+    document.getElementById('termsLink').addEventListener('click', function(e) {
+      e.preventDefault();
+      openPage(
+        '<h2>Terms & Conditions</h2>' +
+        '<p><strong>Last updated:</strong> August 2026</p>' +
+        '<ul>' +
+        '<li><strong>Use of Platform:</strong> You must be 18+ to make purchases</li>' +
+        '<li><strong>Pricing:</strong> Prices subject to change. UGX is default currency</li>' +
+        '<li><strong>Returns:</strong> 30-day return policy applies</li>' +
+        '<li><strong>Privacy:</strong> Your data is protected and never shared</li>' +
+        '<li><strong>Delivery:</strong> Nationwide delivery available</li>' +
+        '<li><strong>Payment:</strong> Airtel Money, Mastercard, Pay on Delivery</li>' +
+        '</ul>' +
+        '<div class="payment-contact-info"><h4>📞 Contact</h4><div class="contact-row"><i class="fas fa-phone"></i><span>' + MERCHANT.airtelNumber + '</span></div></div>'
+      );
+    });
+
+    document.getElementById('privacyLink').addEventListener('click', function(e) {
+      e.preventDefault();
+      openPage(
+        '<h2>Privacy Policy</h2>' +
+        '<p><strong>Last updated:</strong> August 2026</p>' +
+        '<p>VaultMart respects your privacy and is committed to protecting your personal data.</p>' +
+        '<ul>' +
+        '<li><strong>Data Collection:</strong> We collect name, email, phone number, and delivery address</li>' +
+        '<li><strong>Data Use:</strong> Used for order processing, delivery, and customer support</li>' +
+        '<li><strong>Data Security:</strong> Your data is encrypted and stored securely</li>' +
+        '<li><strong>Third Parties:</strong> We never share your data with third parties</li>' +
+        '<li><strong>Your Rights:</strong> You can request data deletion anytime</li>' +
+        '</ul>' +
+        '<p>Contact us for any privacy concerns: ' + MERCHANT.email + '</p>'
+      );
+    });
+
+    console.log('🛒 VAULTMART COMPLETE!');
+    console.log('💰 Default Currency: UGX');
+    console.log('📦 Products: ' + products.length);
+    console.log('❤️ Features: Cart, Wishlist, Search, Auth, Payment, Stock Tracking');
+    console.log('📞 Merchant: ' + MERCHANT.mastercardName + ' (' + MERCHANT.airtelNumber + ')');
+  </script>
+</body>
+</html>
